@@ -22,6 +22,8 @@
 | :--- | :--- |
 | N1 | Menggunakan exception handler untuk menangkap kesalahan input atau aksi pengguna lalu mengeluarkan pesan sesuai exception yang terjadi untuk menghindari crash. |
 | N2 | Aplikasi dapat berjalan tanpa koneksi internet. |
+| N3 | Aplikasi dapat dijalankan pada lingkungan terminal lintas sistem operasi (Windows, Linux, dan macOS) yang memiliki .NET SDK. |
+| N4 | Setiap eksekusi perintah CLI dan penyimpanan data lokal selesai diproses dalam waktu kurang dari 1 detik. |
 
 ## Daftar Kategori Valid
 
