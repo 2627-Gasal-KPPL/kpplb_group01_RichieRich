@@ -163,3 +163,23 @@
 - **Alur Utama:**
   1. Pengguna mengetikkan perintah keluar (`exit`).
   2. Sistem memastikan seluruh data telah tersimpan dan menutup sesi aplikasi CLI dengan pesan penutup.
+
+## Ringkasan Keterkaitan
+
+| Requirement | Use Case |
+| :--- | :--- |
+| R1 | UC1 |
+| R2 | UC2 |
+| R3 | UC3 |
+| R4 | UC4 |
+| R5 | UC5 |
+| R6 | UC6 |
+| R7 | UC7 |
+| R8 | UC8 |
+| R9 | UC1, UC2, UC3, UC6, UC9 |
+| R10 | UC10 |
+| R11 | UC11 |
+| N1 | Seluruh bagian Wrong input (UC1–UC11), penanganan perintah tidak dikenal, dan file CSV rusak (UC9) |
+| N2 | Seluruh use case (tidak ada yang membutuhkan internet) |
+| N3 | Seluruh use case (dijalankan melalui terminal tanpa fitur khusus sistem operasi) |
+| N4 | Seluruh use case, terutama yang menyimpan atau memuat data (UC1, UC2, UC3, UC6, UC9) dan ekspor (UC8) |
