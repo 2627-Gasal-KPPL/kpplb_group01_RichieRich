@@ -2,7 +2,7 @@
 
 ## Informasi Aplikasi
 - **Nama Aplikasi:** RichieRich
-- **Jenis Aplikasi:** Aplikasi pencatat tabungan rutin (DCA) berbasis CLI dengan perintah satu baris
+- **Jenis Aplikasi:** Aplikasi pencatat tabungan rutin (DCA) berbasis CLI interaktif dengan perintah satu baris
 - **Bahasa Pemrograman:** C# (.NET SDK, pendekatan OOP)
 
 ## Permasalahan, Target Pengguna, dan Tujuan
@@ -13,7 +13,7 @@ Banyak mahasiswa dan pemula kesulitan menabung secara konsisten karena alokasi d
 Mahasiswa dan pengguna laptop yang terbiasa bekerja di terminal serta membutuhkan pencatat tabungan rutin yang cepat, ringan, dan berjalan secara offline.
 
 **Tujuan Aplikasi:**
-Menyediakan aplikasi terminal berbasis perintah satu baris untuk mengelola saldo dompet alokasi, membuat rencana target tabungan pada enam kategori terstandar dengan nama unik dan nominal setor rutin tetap, memotong saldo otomatis saat menabung (menyesuaikan sisa target), memantau rencana yang belum tercapai dan ringkasan progres, mengekspor riwayat setoran ke CSV, serta menyimpan data secara permanen di perangkat lokal.
+Menyediakan aplikasi terminal interaktif berbasis perintah satu baris untuk mengelola saldo dompet alokasi, membuat rencana target tabungan pada enam kategori terstandar dengan nama unik dan nominal setor rutin tetap, memotong saldo otomatis saat menabung (menyesuaikan sisa target), memantau daftar rencana (belum tercapai maupun seluruh rencana), mencari dan menghapus rencana, melihat ringkasan progres, mengekspor riwayat setoran ke CSV, mengelola sesi melalui perintah bantuan dan keluar, serta menyimpan data secara permanen di perangkat lokal.
 
 ## Metode SDLC
 **Metode yang dipilih:** Waterfall.
@@ -25,8 +25,8 @@ Lingkup fitur RichieRich terfokus, sudah jelas sejak awal, dan tidak ada perubah
 
 | Anggota | NRP / GitHub | Tugas Utama |
 | :--- | :--- | :--- |
-| Wanhardo Jawak | 5025251155 / `wanhardojawak` | Menyusun `01_plan.md` dan `02_requirements.md`, mereview `03_use_case/`, menyusun bagian rancangan command CLI pada `04_design.md`, mengimplementasikan struktur kelas OOP kategori tabungan, validasi input, serta fitur manajemen saldo, pembuatan rencana, setor rutin (DCA), daftar, pencarian, dan bantuan di `src/Program.cs`, menulis panduan instalasi dan daftar perintah di `README.md`, serta menguji fitur yang dikerjakan Benedictus. |
-| Benedictus Imanuel Wicaksono | 5025251039 / `xbggnr` | Mereview `01_plan.md` dan `02_requirements.md`, membuat diagram dan deskripsi pada `03_use_case/`, menyusun bagian rancangan penyimpanan CSV dan arsitektur kode pada `04_design.md`, menyiapkan konfigurasi proyek `src/RichieRich.csproj`, mengimplementasikan penyimpanan dan pemuatan data CSV otomatis serta fitur hapus rencana, ringkasan tabungan, dan ekspor laporan di `src/Program.cs`, melengkapi contoh penggunaan dan output di `README.md`, serta menguji fitur yang dikerjakan Wanhardo. |
+| Wanhardo Jawak | 5025251155 / `wanhardojawak` | Menyusun `01_plan.md` dan `02_requirements.md`, mereview `03_use_case/`, menyusun bagian rancangan command CLI pada `04_design.md`, mengimplementasikan struktur kelas OOP kategori tabungan, validasi input dan exception handling, serta fitur manajemen saldo, pembuatan rencana, setor rutin (DCA), daftar, pencarian, bantuan, dan keluar aplikasi di `src/Program.cs`, menulis panduan instalasi dan daftar perintah di `README.md`, serta menguji fitur yang dikerjakan Benedictus. |
+| Benedictus Imanuel Wicaksono | 5025251039 / `xbggnr` | Mereview `01_plan.md` dan `02_requirements.md`, membuat diagram dan deskripsi pada `03_use_case/`, menyusun bagian rancangan penyimpanan CSV, exception handler, dan arsitektur kode pada `04_design.md`, menyiapkan konfigurasi proyek `src/RichieRich.csproj`, mengimplementasikan validasi input, exception handling, penyimpanan dan pemuatan data CSV otomatis, serta fitur hapus rencana, ringkasan tabungan, dan ekspor laporan di `src/Program.cs`, melengkapi contoh penggunaan dan output di `README.md`, serta menguji fitur yang dikerjakan Wanhardo. |
 
 *Catatan kerja tim: Kedua anggota mengerjakan dokumen dan kode, saling mereview setiap tahap sebelum commit, menyusun `docs/slides.pdf` bersama, dan memahami keseluruhan proyek untuk presentasi.*
 
