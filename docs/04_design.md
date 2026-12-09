@@ -138,6 +138,52 @@ Seluruh kode sumber ditempatkan di `src/Program.cs` dengan konfigurasi proyek pa
 | `CommandRegistry` / `Command` | Presentation Helper | Satu daftar `nama → (handler, usage, deskripsi)`. Dispatch, `help`, dan pesan usage saat salah argumen diturunkan dari daftar yang sama sehingga tidak bisa tidak sinkron. |
 | `CliApp` | Presentation / Controller Class | Loop prompt `>`, parsing input satu baris, konfirmasi `delete`, pembungkusan `try-catch`, dan output terformat. `ReadLine()` bernilai `null` diperlakukan sebagai `exit`. |
 
+
+Berikut adalah strukur file dari setiap kelasnya
+```
+kpplb_group01_RichieRich/
+├── docs/
+│   ├── 01_plan.md
+│   ├── 02_requirements.md
+│   ├── 03_use_case/
+│   │   ├── use_case_diagram.png
+│   │   └── use_cases.md
+│   ├── 04_design.md
+│   ├── 05_testing.md
+│   └── slides.pdf
+├── src/
+│   └── RichieRich/
+│       ├── RichieRich.slnx
+│       └── RichieRich/
+│           ├── Models/
+│           │   ├── Categories/
+│           │   │   ├── SavingsCategory.cs          # Abstract base class kategori tabungan
+│           │   │   ├── EmasCategory.cs             # Subclass kategori emas
+│           │   │   ├── ObligasiCategory.cs         # Subclass kategori obligasi
+│           │   │   ├── ReksadanaCategory.cs        # Subclass kategori reksadana
+│           │   │   ├── DepositoCategory.cs         # Subclass kategori deposito
+│           │   │   ├── DanaDaruratCategory.cs      # Subclass kategori dana_darurat
+│           │   │   └── AgendaLainCategory.cs       # Subclass kategori agenda_lain
+│           │   ├── Account.cs                      # Model saldo dompet & counter ID
+│           │   ├── DepositLog.cs                   # Model entri riwayat SETOR / REFUND
+│           │   ├── DepositType.cs                  # Enum: Setor, Refund
+│           │   ├── Frequency.cs                    # Value object interval & perhitungan NextDue
+│           │   ├── FrequencyUnit.cs                # Enum: Hari, Minggu, Bulan, Tahun
+│           │   └── SavingsPlan.cs                  # Model rencana tabungan & status turunan
+│           ├── Services/
+│           │   ├── CsvStorageService.cs            # Persistensi CSV atomik (.tmp -> File.Move) & export
+│           │   └── SavingsManager.cs               # Logika bisnis utama (topup, plan, deposit, dll.)
+│           ├── Helpers/
+│           │   └── MoneyFormat.cs                  # Parsing & formatting Rupiah (Rp1.000.000)
+│           ├── Cli/
+│           │   ├── Command.cs                      # Representasi satu perintah (nama, handler, usage, deskripsi)
+│           │   ├── CommandRegistry.cs              # Pendaftaran & dispatch daftar perintah CLI
+│           │   └── CliApp.cs                       # Loop prompt '>', konfirmasi delete, & try-catch global
+│           ├── Program.cs                          # Entry point (Main) & dependency wiring
+│           └── RichieRich.csproj                   # Konfigurasi proyek .NET 10.0
+├── .gitignore
+└── README.md
+```
 ---
 
 ## D. Exception Handling
