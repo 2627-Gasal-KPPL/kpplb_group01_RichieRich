@@ -52,8 +52,8 @@ public sealed class CsvStorageService
     // simpan tiga file sekaligus, atomik per file
     public void Save(Account account, IEnumerable<SavingsPlan> plans, IEnumerable<DepositLog> logs)
     {
-        Commit(new[]
-        {
+        Commit(
+        [
             (accountPath, new[]
             {
                 AccountHeader,
@@ -61,7 +61,7 @@ public sealed class CsvStorageService
             }),
             (plansPath, plans.Select(PlanLine).Prepend(PlansHeader).ToArray()),
             (logsPath,  logs.Select(LogLine).Prepend(LogsHeader).ToArray())
-        });
+        ]);
     }
 
     // tulis file ekspor dengan baris TOTAL_SETOR dan TOTAL_REFUND di akhir
@@ -71,7 +71,7 @@ public sealed class CsvStorageService
         var lines = logs.Select(LogLine).Prepend(LogsHeader).ToList();
         lines.Add(FormattableString.Invariant($"TOTAL_SETOR,,,,,{Total(logs, DepositType.Setor)},"));
         lines.Add(FormattableString.Invariant($"TOTAL_REFUND,,,,,{Total(logs, DepositType.Refund)},"));
-        Commit(new[] { (path, lines.ToArray()) });
+        Commit([(path, lines.ToArray())]);
         return path;
     }
 
