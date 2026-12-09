@@ -1,0 +1,25 @@
+# Build & .NET artifacts
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Visual Studio / C# Dev Kit cache
+.vs/
+*.user
+*.suo
+
+# Penyimpanan data lokal & file sementara (atomic write)
+account.csv
+plans.csv
+deposits.csv
+*.tmp
+
+# File laporan hasil perintah export
+export_all.csv
+report_*.csv
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
