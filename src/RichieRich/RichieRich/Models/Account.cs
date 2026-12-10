@@ -2,21 +2,22 @@ using RichieRich.Helpers;
 
 namespace RichieRich.Models;
 
-// dompet utama, saldo dan counter ID berikutnya
 public sealed class Account
 {
+    private const int MinId = 1;
+
     public long Balance { get; private set; }
     public int NextPlanId { get; private set; }
     public int NextLogId { get; private set; }
 
-    public Account(long balance = 0, int nextPlanId = 1, int nextLogId = 1)
+    public Account(long balance = 0, int nextPlanId = MinId, int nextLogId = MinId)
     {
         if (balance < 0)
             throw new ArgumentException("Saldo tidak boleh negatif.", nameof(balance));
-        if (nextPlanId < 1)
-            throw new ArgumentException("Next plan ID minimal 1.", nameof(nextPlanId));
-        if (nextLogId < 1)
-            throw new ArgumentException("Next log ID minimal 1.", nameof(nextLogId));
+        if (nextPlanId < MinId)
+            throw new ArgumentException($"Next plan ID minimal {MinId}.", nameof(nextPlanId));
+        if (nextLogId < MinId)
+            throw new ArgumentException($"Next log ID minimal {MinId}.", nameof(nextLogId));
 
         Balance = balance;
         NextPlanId = nextPlanId;
@@ -44,7 +45,7 @@ public sealed class Account
                 $"Saldo tidak cukup. Saldo {MoneyFormat.Format(Balance)}, dibutuhkan {MoneyFormat.Format(amount)}, " +
                 $"kurang {MoneyFormat.Format(shortage)}. Saran: topup {shortage}");
         }
-        Balance -= amount;   // aman, 0 ≤ hasil ≤ Balance, tidak mungkin overflow
+        Balance -= amount; // Aman: 0 <= hasil <= Balance sehingga tidak mungkin overflow.
     }
 
     public int NewPlanId() => NextPlanId++;
