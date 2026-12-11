@@ -8,6 +8,10 @@ namespace RichieRich.Cli;
 public class CliApp
 {
     private const string DateFormat = "yyyy-MM-dd";
+    private const int PlanRequiredArgs = 4;      // kategori, nama_unik, target, nominal_rutin
+    private const int PlanFrequencyArgs = 2;     // <n> <satuan>
+    private const int ProgressBarWidth = 10;
+    private const int ColumnGap = 2;
 
     private readonly SavingsManager manager;
     private readonly CommandRegistry registry = new();
@@ -68,7 +72,8 @@ public class CliApp
         registry.Register(new Command("topup", "topup <nominal>",
             "Menambah saldo dompet alokasi", "topup 1.000.000", 1, 1, TopUp));
         registry.Register(new Command("plan", "plan <kategori> <nama_unik> <target> <nominal_rutin> [<n> <satuan>]",
-            "Membuat rencana tabungan baru (frekuensi bawaan 1 bulan)", "plan emas emas_antam 900000 100000 2 minggu", 4, 6, CreatePlan));
+            "Membuat rencana tabungan baru (frekuensi bawaan 1 bulan)", "plan emas emas_antam 900000 100000 2 minggu",
+            PlanRequiredArgs, PlanRequiredArgs + PlanFrequencyArgs, CreatePlan));
         registry.Register(new Command("deposit", "deposit <nama_unik>",
             "Setor rutin ke rencana (atau sisa target jika lebih kecil)", "deposit emas_antam", 1, 1, DepositPlan));
         registry.Register(new Command("edit", "edit <nama_unik> target|rutin <nominal>  |  edit <nama_unik> frekuensi <n> <satuan>",
@@ -96,19 +101,24 @@ public class CliApp
         var balance = manager.TopUp(amount);
         Console.WriteLine($"Saldo bertambah {Rp(amount)}. Saldo sekarang: {Rp(balance)}");
     }
-    //membuat rencana tabungan baru, kemudian menolak frekuensi 1 argumen dan memakai Frequency.Default jika tidak diisi.
+
+    //membuat rencana tabungan baru, menolak frekuensi yang hanya 1 argumen dan memakai Frequency.Default jika tidak diisi.
     private void CreatePlan(string[] a)
     {
-        if (a.Length == 5)
+        var hasFrequency = a.Length == PlanRequiredArgs + PlanFrequencyArgs;
+        if (!hasFrequency && a.Length > PlanRequiredArgs)
             throw new ArgumentException("Frekuensi harus berbentuk <n> <satuan>, contoh: 2 minggu.");
 
-        var frequency = a.Length == 6 ? Frequency.Parse(a[4], a[5]) : Frequency.Default;
+        var frequency = hasFrequency
+            ? Frequency.Parse(a[PlanRequiredArgs], a[PlanRequiredArgs + 1])
+            : Frequency.Default;
         var plan = manager.CreatePlan(a[0], a[1], MoneyFormat.Parse(a[2]), MoneyFormat.Parse(a[3]), frequency);
 
         Console.WriteLine($"Rencana dibuat: ID {plan.Id}, '{plan.Name}' ({plan.Category.DisplayName})");
         Console.WriteLine($"  Target {Rp(plan.TargetAmount)} | Setor rutin {Rp(plan.RoutineAmount)} | Frekuensi {plan.Frequency} | Dibuat {plan.CreatedDate.ToString(DateFormat)}");
         Console.WriteLine($"  Jatuh tempo setor pertama: {DueText(plan)}");
     }
+
     //menyetorkan nominal ke rencana
     private void DepositPlan(string[] a)
     {
@@ -145,6 +155,7 @@ public class CliApp
         }
         PrintPlans(items);
     }
+
     // mencari rencana selain yang dihapus berdasarkan kata kunci pada nama atau kode kategori.
     private void SearchPlans(string[] a)
     {
@@ -264,11 +275,11 @@ public class CliApp
             ? $"Dihapus {plan.DeletedDate!.Value.ToString(DateFormat)}, dikembalikan {Rp(plan.CurrentAmount)}"
             : plan.Status;
 
-    //membuat progress bar ASCII 10 blok dimana tiap blok mewakili 10% beserta persentase numeriknya.
+    //membuat progress bar ASCII sebanyak ProgressBarWidth blok beserta persentase numeriknya.
     private static string ProgressBar(int percent)
     {
-        var filled = percent / 10;
-        return $"[{new string('#', filled)}{new string('-', 10 - filled)}] {percent}%";
+        var filled = percent * ProgressBarWidth / 100;
+        return $"[{new string('#', filled)}{new string('-', ProgressBarWidth - filled)}] {percent}%";
     }
 
     private static string Rp(long amount) => MoneyFormat.Format(amount);
@@ -281,12 +292,13 @@ public class CliApp
         var widths = headers
             .Select((h, i) => Math.Max(h.Length, rows.Count == 0 ? 0 : rows.Max(r => r[i].Length)))
             .ToArray();
+        var gap = new string(' ', ColumnGap);
 
         string Line(string[] cells) =>
-            string.Join("  ", cells.Select((c, i) => c.PadRight(widths[i]))).TrimEnd();
+            string.Join(gap, cells.Select((c, i) => c.PadRight(widths[i]))).TrimEnd();
 
         Console.WriteLine(Line(headers));
-        Console.WriteLine(new string('-', widths.Sum() + 2 * (widths.Length - 1)));
+        Console.WriteLine(new string('-', widths.Sum() + ColumnGap * (widths.Length - 1)));
         foreach (var row in rows)
             Console.WriteLine(Line(row));
     }
