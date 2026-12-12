@@ -197,14 +197,14 @@ public class CliApp
 
         Console.WriteLine();
         Console.WriteLine("Dana per kategori:");
-        PrintTable(new[] { "Kategori", "Dana" },
+        PrintTable([ "Kategori", "Dana" ],
             s.FundsByCategory.Select(f => new[] { f.Category.Code, Rp(f.Amount) }).ToList());
 
         if (s.Plans.Count > 0)
         {
             Console.WriteLine();
             Console.WriteLine("Progres dan jadwal:");
-            PrintTable(new[] { "Nama", "Terkumpul / Target", "Progres", "Jatuh tempo" },
+            PrintTable([ "Nama", "Terkumpul / Target", "Progres", "Jatuh tempo" ],
                 s.Plans.Select(p => new[]
                 {
                     p.Name,
@@ -235,7 +235,7 @@ public class CliApp
             return;
         }
 
-        PrintTable(new[] { "Perintah", "Fungsi" },
+        PrintTable([ "Perintah", "Fungsi" ],
             registry.Commands.Select(c => new[] { c.Usage, c.Description }).ToList());
         Console.WriteLine();
         Console.WriteLine($"Kategori valid : {SavingsCategory.CodeList}");
@@ -253,7 +253,7 @@ public class CliApp
     //mencetak daftar rencana tabungan dalam bentuk tabel ASCII lengkap dengan progres dan statusnya.
     private void PrintPlans(List<SavingsPlan> plans) =>
         PrintTable(
-            new[] { "ID", "Nama", "Kategori", "Rutin", "Frekuensi", "Jatuh tempo", "Terkumpul", "Target", "Progres", "Status" },
+            [ "ID", "Nama", "Kategori", "Rutin", "Frekuensi", "Jatuh tempo", "Terkumpul", "Target", "Progres", "Status" ],
             plans.Select(p => new[]
             {
                 p.Id.ToString(), p.Name, p.Category.Code, Rp(p.RoutineAmount), p.Frequency.ToString(),
