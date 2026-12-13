@@ -70,7 +70,7 @@
 | T64 | R4 | \[P6\] `list all` | `jalan`, `lunas`, `buang`; `buang` memuat tanggal hapus dan dana dikembalikan Rp10.000 | `1   jalan  emas      Rp100.000  1 bulan    2027-01-13   Rp0        Rp900.000  [----------] 0%    Aktif`<br>`2   lunas  deposito  Rp50.000   1 bulan    -            Rp50.000   Rp50.000   [##########] 100%  Tercapai`<br>`3   buang  obligasi  Rp10.000   1 bulan    -            Rp10.000   Rp70.000   [#---------] 14%   Dihapus 2026-12-13, dikembalikan Rp10.000` | `Pass` |
 | T65 | R7 | \[P6\] `summary` | Saldo Rp100.000; total dana Rp50.000; 3 rencana (1 aktif, 1 tercapai, 1 dihapus); 2 setoran; dana enam kategori | `Saldo dompet      : Rp100.000`<br>`Total dana        : Rp50.000`<br>`Jumlah rencana    : 3 (aktif 1, tercapai 1, dihapus 1)`<br>`Jumlah setoran    : 2`<br>`Rencana terlambat : 0`<br>`emas Rp0, obligasi Rp0, reksadana Rp0, deposito Rp50.000, dana_darurat Rp0, agenda_lain Rp0` | `Pass` |
 | T66 | N5, N1 | \[P7\] Jalankan aplikasi | Nama file dan masalahnya ditampilkan; aplikasi keluar; file tidak ditimpa | `Gagal memuat data: account.csv, header tidak sesuai (seharusnya 'balance,next_plan_id,next_log_id').`<br>`File tidak diubah. Perbaiki file tersebut lalu jalankan ulang aplikasi.`<br>Isi `account.csv` tetap: `salah` / `1000000,2,1` | `Pass` |
-| T67 | N5, N1 | \[P8\] `topup 100` | Peringatan tampil; operasi batal; file lama utuh | `` | `` |
+| T67 | N5, N1 | \[P8\] `topup 100` | Peringatan tampil; operasi batal; file lama utuh | `[!] Peringatan: Gagal menyimpan data, Access to the path '<folder data>/account.csv.tmp' is denied. Operasi dibatalkan, data sebelumnya tetap utuh.`<br>`summary` sesudahnya: `Saldo dompet      : Rp1.000.000` (`topup 100` tidak masuk)<br>Isi `account.csv` tetap: `balance,next_plan_id,next_log_id` / `1000000,2,1` (dijalankan di Linux) | `Pass` |
 | T68 | N2 | \[P9\] `deposit antam`; `summary` | Berjalan normal | `Setor ke 'antam': Rp100.000. Saldo dompet: Rp900.000`<br>`Saldo dompet      : Rp900.000`<br>`Total dana        : Rp100.000`<br>`Jumlah rencana    : 1 (aktif 1, tercapai 0, dihapus 0)`<br>`Jumlah setoran    : 1` | `Pass` |
 | T69 | R3, N1 | \[P10\] `deposit antam` | Ditolak; tampil saldo, kebutuhan, selisih Rp1, saran `topup 1`; saldo tidak negatif | `[!] Saldo tidak cukup. Saldo Rp99.999, dibutuhkan Rp100.000, kurang Rp1. Saran: topup 1` | `Pass` |
 | T70 | R3 | \[P11\] `deposit antam` | Diterima; saldo Rp0 | `Setor ke 'antam': Rp100.000. Saldo dompet: Rp0`<br>`Terkumpul Rp100.000 dari Rp900.000  [#---------] 11%`<br>`Jatuh tempo setor berikutnya: 2027-01-13` | `Pass` |
@@ -78,7 +78,7 @@
 | T72 | R13 | \[P13\] `list` | Jatuh tempo H, tanpa `TERLAMBAT` | `1   antam  emas      Rp100.000  1 minggu   2026-12-13   Rp0        Rp900.000  [----------] 0%  Aktif` | `Pass` |
 | T73 | R13 | \[P14\] `list`; `summary` | `TERLAMBAT 1 hari`; jumlah rencana terlambat 1 | `1   antam  emas      Rp100.000  1 minggu   2026-12-12 TERLAMBAT 1 hari  Rp0        Rp900.000  [----------] 0%  Aktif`<br>`Rencana terlambat : 1` | `Pass` |
 | T74 | R9, N4 | \[P15\] Jalankan aplikasi | Lokasi data ditampilkan; file CSV baru dibuat; ada pesan file baru | `Data: C:\Users\Ben\kpplb_group01_RichieRich\src\RichieRich\RichieRich`<br>`File data baru dibuat.`<br>`Selamat datang di RichieRich. Ketik 'help' untuk daftar perintah.` | `Pass` |
-| T75 | N3 | \[P16\] `help`; `list` | Tampilan dan fungsi sama di kedua OS | `` | `` |
+| T75 | N3 | \[P16\] `help`; `list` | Tampilan dan fungsi sama di kedua OS | Linux (Ubuntu 24.04, .NET 10): `help` menampilkan tabel Perintah/Fungsi (11 perintah), `Kategori valid : emas, obligasi, reksadana, deposito, dana_darurat, agenda_lain`, `Satuan frekuensi: hari, minggu, bulan, tahun`, dan baris `Nominal: ...`; `list` menampilkan `Belum ada rencana Aktif.`<br>Windows: teks sama dengan hasil T26 dan T31 | `Pass` |
 
 Keterangan precondition (dimulai dari folder data kosong, `H` = tanggal pengujian):
 
@@ -104,8 +104,9 @@ Keterangan precondition (dimulai dari folder data kosong, `H` = tanggal pengujia
 
 | ID | Actual | Result |
 | :--- | :--- | :--- |
-|  |  |  |
+| T19 | `[!] Interval frekuensi harus bilangan bulat 1-999. Satuan yang diizinkan: hari, minggu, bulan, tahun. (Parameter 'interval')`<br>`Format: plan <kategori> <nama_unik> <target> <nominal_rutin> [<n> <satuan>]` | `Pass` |
+| T24 | `[!] Interval frekuensi harus bilangan bulat 1-999. Satuan yang diizinkan: hari, minggu, bulan, tahun. (Parameter 'interval')`<br>`Format: plan <kategori> <nama_unik> <target> <nominal_rutin> [<n> <satuan>]` | `Pass` |
 
 ## Summary
 
-75 test cases. Run 1: \[X\] pass, \[Y\] fail. Run 2: \[isi hasil uji ulang jika ada perbaikan\].
+75 test cases. Run 1: 73 pass, 2 fail (T19, T24). Run 2: T19 dan T24 diuji ulang setelah perbaikan pesan di `Frequency.cs`, keduanya pass; seluruh 75 test case pass.
