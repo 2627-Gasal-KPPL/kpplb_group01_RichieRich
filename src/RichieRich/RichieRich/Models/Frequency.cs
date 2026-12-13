@@ -7,6 +7,7 @@ public sealed class Frequency
 {
     public const int MinInterval = 1;
     public const int MaxInterval = 999;
+    private const string UnitList = "hari, minggu, bulan, tahun";
 
     public static readonly Frequency Default = new(1, FrequencyUnit.Bulan);
 
@@ -18,7 +19,7 @@ public sealed class Frequency
     {
         if (interval < MinInterval || interval > MaxInterval)
             throw new ArgumentException(
-                $"Interval frekuensi harus bilangan bulat {MinInterval}-{MaxInterval}.", nameof(interval));
+                $"Interval frekuensi harus bilangan bulat {MinInterval}-{MaxInterval}. Satuan yang diizinkan: {UnitList}.", nameof(interval));
         Interval = interval;
         Unit = unit;
     }
@@ -35,7 +36,7 @@ public sealed class Frequency
     public static FrequencyUnit ParseUnit(string text) =>
         FrequencyUnitExtensions.TryParse(text, out var unit) ? unit :
         throw new ArgumentException(
-            $"Satuan '{text}' tidak valid. Satuan yang diizinkan: hari, minggu, bulan, tahun.");
+            $"Satuan '{text}' tidak valid. Satuan yang diizinkan: {UnitList}.");
 
     // jatuh tempo berikutnya dari tanggal acuan (tanggal saja)
     public DateTime NextDue(DateTime anchor)
